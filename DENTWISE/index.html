@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>DentWise —  Dental Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-logo">
+    <div class="logo-icon">🦷</div>
+    DentWise
+  </div>
+
+  <div class="navbar-links" id="nav-links">
+    <button class="nav-link" onclick="goTo('landing')">Home</button>
+    <button class="nav-link" id="nl-dashboard"    onclick="goTo('dashboard')"    style="display:none">Dashboard</button>
+    <button class="nav-link" id="nl-appointments" onclick="goTo('appointments')" style="display:none">Appointments</button>
+    <button class="nav-link" id="nl-voice"        onclick="goTo('voice')"        style="display:none">Voice AI</button>
+    <button class="nav-link" id="nl-admin"        onclick="goTo('admin')"        style="display:none">Admin</button>
+  </div>
+
+  <div style="margin-left:auto; display:flex; gap:10px; align-items:center">
+    <!-- Logged-out buttons -->
+    <div id="nav-auth-btns">
+      <button class="btn-outline" style="margin-right:8px" onclick="signIn()">Sign In</button>
+      <button class="btn-primary" onclick="signUp()">Get Started</button>
+    </div>
+
+    <!-- Logged-in user info -->
+    <div id="nav-user" style="display:none; align-items:center; gap:10px">
+      <span style="font-size:13px; color:var(--muted)" id="nav-username"></span>
+      <div class="user-avatar" id="nav-avatar">J</div>
+      <button class="btn-sm ghost" onclick="signOut()">Sign Out</button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- .........loading.......... -->
+<div class="view active" id="v-landing">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">✨ AI-Powered Dental Care • Available 24/7</div>
+    <h1>Your <span>Dental Health</span>,<br/>Powered by AI</h1>
+    <p>Get instant dental advice through voice calls, book appointments with verified dentists, and take control of your oral health.</p>
+    <div class="hero-btns">
+      <button class="btn-primary btn-hero" onclick="signUp()">Start for Free →</button>
+      <button class="btn-outline btn-hero" onclick="goTo('voice-demo')">Try Voice AI</button>
+    </div>
+    <!-- Stats bar -->
+    <div class="hero-image">
+      <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-label">AI Assistance</div></div>
+      <div class="stat-card"><div class="stat-num">50+</div><div class="stat-label">Verified Dentists</div></div>
+      <div class="stat-card"><div class="stat-num">10k+</div><div class="stat-label">Patients Helped</div></div>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- How It Works -->
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Get started in minutes — no complex setup required</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <h3>Sign Up Free</h3>
+        <p>Create your account and sync your profile. No credit card needed to get started.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <h3>Book or Call</h3>
+        <p>Browse verified dentists and book appointments, or start an instant AI voice consultation.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <h3>Get Care</h3>
+        <p>Receive personalised dental advice, treatment options, and reminders — all in one place.</p>
+      </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="section-header" style="margin-top:72px">
+      <h2>Simple Pricing</h2>
+      <p>Start free, upgrade when you need AI voice consultations</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div style="font-weight:700; font-size:16px">Free</div>
+        <div class="price-tag">$0<span>/month</span></div>
+        <ul class="price-features">
+          <li>Appointment booking</li>
+          <li>Doctor profiles</li>
+          <li>Email confirmations</li>
+          <li>Basic dental tips</li>
+        </ul>
+        <button class="btn-primary" style="width:100%" onclick="signUp()">Get Started Free</button>
+      </div>
+      <div class="price-card pro">
+        <div class="pro-badge">Popular</div>
+        <div style="font-weight:700; font-size:16px">Pro</div>
+        <div class="price-tag">$19<span>/month</span></div>
+        <ul class="price-features">
+          <li>Everything in Free</li>
+          <li>AI Voice Assistant (Riley)</li>
+          <li>Unlimited consultations</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn-primary" style="width:100%" onclick="signUp()">Start Pro Trial</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ..........dashboard......... -->
+<div class="view" id="v-dashboard">
+  <div class="page-content">
+
+    <div class="welcome-section">
+      <h1>Good morning, <span id="dash-name">Harsh</span> 👋</h1>
+      <p>Here's your dental health overview for today.</p>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="label">Total Appointments</div>
+        <div class="value" id="stat-total">3</div>
+        <div class="sub">↑ Since joining</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Completed</div>
+        <div class="value" id="stat-done">1</div>
+        <div class="sub" style="color:var(--blue)">Visits done</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Upcoming</div>
+        <div class="value" id="stat-upcoming">1</div>
+        <div class="sub" style="color:var(--primary)">Confirmed</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Health Score</div>
+        <div class="value">87<span style="font-size:14px; color:var(--muted)">/100</span></div>
+        <div class="sub">Good 🌿</div>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="actions-grid">
+      <a class="action-card" onclick="goTo('appointments')">
+        <div class="action-icon" style="background:rgba(231,138,83,0.12)">📅</div>
+        <h3>Book Appointment</h3>
+        <p>Find and book with verified dentists in your area</p>
+      </a>
+      <a class="action-card" onclick="goTo('voice')">
+        <div class="action-icon" style="background:rgba(108,235,185,0.1)">🎙️</div>
+        <h3>Voice AI — Riley</h3>
+        <p>Get instant dental advice through a voice call</p>
+      </a>
+      <a class="action-card" onclick="goTo('pro')">
+        <div class="action-icon" style="background:rgba(199,125,255,0.1)">👑</div>
+        <h3>Upgrade to Pro</h3>
+        <p>Unlock unlimited AI consultations and priority support</p>
+      </a>
+    </div>
+
+    <!-- Appointments list -->
+    <div style="font-weight:700; font-size:16px; margin-bottom:14px">Your Appointments</div>
+    <div style="display:flex; flex-direction:column; gap:12px" id="dash-appointments">
+
+      <div class="appt-card">
+        <div class="doc-avatar-placeholder">👩‍⚕️</div>
+        <div style="flex:1">
+          <div style="font-weight:600; font-size:14px">Dr. sakshi singh</div>
+          <div style="font-size:12px; color:var(--muted)">Orthodontics • Regular Checkup</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px; font-weight:500">Dec 15, 2025</div>
+          <div style="font-size:12px; color:var(--muted)">10:00 AM</div>
+        </div>
+        <span class="badge confirmed">Confirmed</span>
+      </div>
+      </div>
+      
+
+      <div class="appt-card">
+        <div class="doc-avatar-placeholder">👨‍⚕️</div>
+        <div style="flex:1">
+          <div style="font-weight:600; font-size:14px">Dr. Marcus Lee</div>
+          <div style="font-size:12px; color:var(--muted)">General Dentistry • Teeth Cleaning</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px; font-weight:500">Nov 2, 2025</div>
+          <div style="font-size:12px; color:var(--muted)">14:30 PM</div>
+        </div>
+        <span class="badge completed">Completed</span>
+      </div>
+<div class="appt-card">
+        <div class="doc-avatar-placeholder">👨‍⚕️</div>
+        <div style="flex:1">
+          <div style="font-weight:600; font-size:14px">Dr.vini</div>
+          <div style="font-size:12px; color:var(--muted)"> Cardiologists • Teeth Cleaning</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px; font-weight:500">Nov 2, 2025</div>
+          <div style="font-size:12px; color:var(--muted)">14:30 PM</div>
+        </div>
+        <span class="badge completed">Completed</span>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+ <div style="font-weight:700; font-size:16px; margin-bottom:14px">Your Appointments</div>
+    <div style="display:flex; flex-direction:column; gap:12px" id="dash-appointments">
+
+      <div class="appt-card">
+        <div class="doc-avatar-placeholder">👩‍⚕️</div>
+        <div style="flex:1">
+          <div style="font-weight:600; font-size:14px">Dr.ayush dev</div>
+          <div style="font-size:12px; color:var(--muted)">Orthodontics • Regular Checkup</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px; font-weight:500">Dec 15, 2025</div>
+          <div style="font-size:12px; color:var(--muted)">10:00 AM</div>
+        </div>
+        <span class="badge confirmed">Confirmed</span>
+      </div>
+      </div>
+      
+
+
+
+<!-- .........booking part........... -->
+<div class="view" id="v-appointments">
+  <div class="page-content">
+
+    <div style="margin-bottom:28px">
+      <h1 style="font-size:26px; font-weight:800; letter-spacing:-0.5px; margin-bottom:4px">Book an Appointment</h1>
+      <p style="color:var(--muted)">Find and book with verified dentists</p>
+    </div>
+
+    <!-- Progress indicator -->
+    <div class="steps-bar" id="progress-steps">
+      <div class="step-item">
+        <div class="step-circle active" id="sc1">1</div>
+        <span class="step-label active" id="sl1">Select Dentist</span>
+      </div>
+      <div class="step-line" id="sline1"></div>
+      <div class="step-item">
+        <div class="step-circle" id="sc2">2</div>
+        <span class="step-label" id="sl2">Date &amp; Time</span>
+      </div>
+      <div class="step-line" id="sline2"></div>
+      <div class="step-item">
+        <div class="step-circle" id="sc3">3</div>
+        <span class="step-label" id="sl3">Confirm</span>
+      </div>
+    </div>
+
+    <!-- ── Step 1: Select a doctor ── -->
+    <div id="step1">
+      <div class="section-label">Choose your dentist</div>
+      <div class="doctor-grid">
+
+        <div class="doctor-card" onclick="selectDoctor(0, this)">
+          <div class="doc-header">
+            <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#5b8dee,#c77dff);display:flex;align-items:center;justify-content:center;font-size:20px">👩‍⚕️</div>
+            <div>
+              <div class="doc-name">Dr.sakshi singh</div>
+              <div class="doc-spec">Orthodontics</div>
+            </div>
+          </div>
+          <div class="doc-meta">
+            <span>⭐ 4.9 • 127 appointments</span>
+            <span>Mon–Fri, 9AM–5PM</span>
+          </div>
+        </div>
+
+        <div class="doctor-card" onclick="selectDoctor(1, this)">
+          <div class="doc-header">
+            <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#e78a53,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:20px">👨‍⚕️</div>
+            <div>
+              <div class="doc-name">Dr. Marcus Lee</div>
+              <div class="doc-spec">General Dentistry</div>
+            </div>
+          </div>
+          <div class="doc-meta">
+            <span>⭐ 4.8 • 203 appointments</span>
+            <span>Mon–Sat, 8AM–6PM</span>
+          </div>
+        </div>
+
+         <div class="doctor-card" onclick="selectDoctor(1, this)">
+          <div class="doc-header">
+            <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#e78a53,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:20px">👨‍⚕️</div>
+            <div>
+              <div class="doc-name">Dr.ayush dev</div>
+              <div class="doc-spec">Dermatologists</div>
+            </div>
+          </div>
+          <div class="doc-meta">
+            <span>⭐ 4.8 • 203 appointments</span>
+            <span>Mon–Sat, 8AM–6PM</span>
+          </div>
+        </div>
+         <div class="doctor-card" onclick="selectDoctor(1, this)">
+          <div class="doc-header">
+            <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#e78a53,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:20px">👨‍⚕️</div>
+            <div>
+              <div class="doc-name">Dr.vini</div>
+              <div class="doc-spec">Cardiologists</div>
+            </div>
+          </div>
+          <div class="doc-meta">
+            <span>⭐ 4.8 • 203 appointments</span>
+            <span>Mon–Sat, 8AM–6PM</span>
+          </div>
+        </div>
+
+        <div class="doctor-card" onclick="selectDoctor(2, this)">
+          <div class="doc-header">
+            <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#10b981);display:flex;align-items:center;justify-content:center;font-size:20px">👩‍⚕️</div>
+            <div>
+              <div class="doc-name">Dr. Priya Patel</div>
+              <div class="doc-spec">Cosmetic Dentistry</div>
+            </div>
+          </div>
+          <div class="doc-meta">
+            <span>⭐ 4.9 • 89 appointments</span>
+            <span>Tue–Sat, 10AM–7PM</span>
+          </div>
+        </div>
+
+      </div>
+      <div style="margin-top:24px">
+        <button class="btn-primary" id="step1-next" onclick="goStep(2)" disabled
+          style="padding:11px 28px; border-radius:10px; font-size:14px; font-weight:600; opacity:.4">
+          Continue →
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Step 2: Date, time, type ── -->
+    <div id="step2" style="display:none">
+      <div class="section-label">Select a date</div>
+      <div class="dates-row" id="date-buttons"></div>
+
+      <div class="section-label">Select a time</div>
+      <div class="times-grid" id="time-buttons"></div>
+
+      <div class="section-label">Appointment type</div>
+      <div class="type-grid">
+        <div class="type-card" onclick="selectType('checkup','Regular Checkup','60 min','$120',this)">
+          <div class="type-name">Regular Checkup</div>
+          <div class="type-details">60 min • $120</div>
+        </div>
+        <div class="type-card" onclick="selectType('cleaning','Teeth Cleaning','45 min','$90',this)">
+          <div class="type-name">Teeth Cleaning</div>
+          <div class="type-details">45 min • $90</div>
+        </div>
+        <div class="type-card" onclick="selectType('consultation','Consultation','30 min','$75',this)">
+          <div class="type-name">Consultation</div>
+          <div class="type-details">30 min • $75</div>
+        </div>
+        <div class="type-card" onclick="selectType('emergency','Emergency Visit','30 min','$150',this)">
+          <div class="type-name">Emergency Visit</div>
+          <div class="type-details">30 min • $150</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-outline" onclick="goStep(1)" style="padding:11px 24px; border-radius:10px; font-size:14px">← Back</button>
+        <button class="btn-primary" id="step2-next" onclick="goStep(3)" disabled
+          style="padding:11px 28px; border-radius:10px; font-size:14px; font-weight:600; opacity:.4">
+          Continue →
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Step 3: Review & confirm ── -->
+    <div id="step3" style="display:none">
+      <div class="section-label">Review your booking</div>
+      <div class="confirm-box">
+        <div class="confirm-row"><span class="key">Doctor</span>    <span class="val" id="cf-doctor">—</span></div>
+        <div class="confirm-row"><span class="key">Speciality</span><span class="val" id="cf-spec">—</span></div>
+        <div class="confirm-row"><span class="key">Date</span>      <span class="val" id="cf-date">—</span></div>
+        <div class="confirm-row"><span class="key">Time</span>      <span class="val" id="cf-time">—</span></div>
+        <div class="confirm-row"><span class="key">Type</span>      <span class="val" id="cf-type">—</span></div>
+        <div class="confirm-row"><span class="key">Duration</span>  <span class="val" id="cf-dur">—</span></div>
+        <div class="confirm-row">
+          <span class="key" style="font-weight:700; color:var(--text)">Price</span>
+          <span class="val" id="cf-price" style="color:var(--primary); font-size:17px">—</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-outline" onclick="goStep(2)" style="padding:11px 24px; border-radius:10px; font-size:14px">← Back</button>
+          <button class="btn-primary" id="confirm-btn" onclick="confirmBooking()"
+            style="padding:11px 28px; border-radius:10px; font-size:14px; font-weight:600">
+            Confirm Booking ✓
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- .............ai vioce part........
+  -->
+<div class="view" id="v-voice">
+  <div class="page-content">
+
+    <div class="voice-hero">
+      <h1>Meet Riley 🎙️</h1>
+      <p>Your 24/7 AI dental assistant. Ask about pricing, get advice for tooth pain, or learn about treatments.</p>
+      <div class="voice-orb" id="voice-orb" onclick="toggleVoice()">🎙️</div>
+      <div class="voice-status" id="voice-status">Click the microphone to start a conversation</div>
+    </div>
+
+    <!-- Chat window (shown when active) -->
+    <div class="voice-chat" id="voice-chat">
+      <div style="padding:14px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--primary-dim);display:flex;align-items:center;justify-content:center;font-size:14px">🦷</div>
+        <div>
+          <div style="font-weight:600; font-size:13px">Riley</div>
+          <div style="font-size:11px; color:var(--green)">● Active</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-msgs"></div>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="feat-grid" style="margin-top:48px">
+      <div class="feat-card">
+        <div class="icon">💊</div>
+        <h3>Pain Advice</h3>
+        <p>Get immediate tips for toothache, sensitivity, or dental emergencies</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">💰</div>
+        <h3>Pricing Info</h3>
+        <p>Ask about service costs, treatment options, and what to expect</p>
+      </div>
+      <div class="feat-card">
+        <div class="icon">🦷</div>
+        <h3>Prevention Tips</h3>
+        <p>Learn how to maintain great oral health and prevent future issues</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- ........admin........... -->
+
+
+<div class="view" id="v-admin">
+  <div class="page-content">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:28px">
+      <div>
+        <h1 style="font-size:24px; font-weight:800; letter-spacing:-0.4px">Admin Dashboard</h1>
+        <p style="color:var(--muted); margin-top:4px">Manage doctors and monitor appointments</p>
+      </div>
+      <span style="padding:5px 12px; background:rgba(239,68,68,0.1); color:#ef4444; border:1px solid rgba(239,68,68,0.2); border-radius:20px; font-size:12px; font-weight:600">
+        🛡️ Admin Only
+      </span>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-stats">
+      <div class="admin-stat"><div class="icon">📅</div><div class="num" id="a-total">5</div><div class="lbl">Total Appointments</div></div>
+      <div class="admin-stat"><div class="icon">👨‍⚕️</div><div class="num">3</div><div class="lbl">Doctors</div></div>
+      <div class="admin-stat"><div class="icon">👤</div><div class="num">12</div><div class="lbl">Patients</div></div>
+      <div class="admin-stat"><div class="icon">✅</div><div class="num" id="a-completed">2</div><div class="lbl">Completed</div></div>
+    </div>
+
+    <!-- Doctors table -->
+    <div class="table-wrap">
+      <div class="table-header">
+        <span class="table-title">Doctors</span>
+        <button class="btn-sm primary" onclick="openAddDoctor()">+ Add Doctor</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Doctor</th><th>Speciality</th><th>Email</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="doctors-tbody">
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#5b8dee,#c77dff);display:flex;align-items:center;justify-content:center;font-size:16px">👩‍⚕️</div><span style="font-weight:600">Dr. Sarah Chen</span></div></td>
+            <td style="color:var(--muted)">Orthodontics</td>
+            <td style="color:var(--muted);font-size:12px">s.chen@dentwise.com</td>
+            <td><span class="status-dot active"></span><span style="font-size:12px;color:var(--green)">Active</span></td>
+            <td><button class="btn-sm ghost" onclick="editDoctor('Sarah Chen')">Edit</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e78a53,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:16px">👨‍⚕️</div><span style="font-weight:600">Dr. Marcus Lee</span></div></td>
+            <td style="color:var(--muted)">General Dentistry</td>
+            <td style="color:var(--muted);font-size:12px">m.lee@dentwise.com</td>
+            <td><span class="status-dot active"></span><span style="font-size:12px;color:var(--green)">Active</span></td>
+            <td><button class="btn-sm ghost" onclick="editDoctor('Marcus Lee')">Edit</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#10b981);display:flex;align-items:center;justify-content:center;font-size:16px">👩‍⚕️</div><span style="font-weight:600">Dr. Priya Patel</span></div></td>
+            <td style="color:var(--muted)">Cosmetic Dentistry</td>
+            <td style="color:var(--muted);font-size:12px">p.patel@dentwise.com</td>
+            <td><span class="status-dot active"></span><span style="font-size:12px;color:var(--green)">Active</span></td>
+            <td><button class="btn-sm ghost" onclick="editDoctor('Priya Patel')">Edit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Appointments table -->
+    <div class="table-wrap">
+      <div class="table-header">
+        <span class="table-title">Recent Appointments</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Type</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="appts-tbody">
+          <tr>
+            <td style="font-weight:500">harsh </td>
+            <td style="color:var(--muted)">Dr. Sarah Chen</td>
+            <td style="color:var(--muted)">Dec 15, 2025</td>
+            <td style="color:var(--muted)">10:00</td>
+            <td style="color:var(--muted)">Regular Checkup</td>
+            <td><span class="badge confirmed">Confirmed</span></td>
+            <td><button class="btn-sm ghost" onclick="markComplete(this)">Mark Complete</button></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Aisha Rahman</td>
+            <td style="color:var(--muted)">Dr. Marcus Lee</td>
+            <td style="color:var(--muted)">Dec 12, 2025</td>
+            <td style="color:var(--muted)">14:30</td>
+            <td style="color:var(--muted)">Teeth Cleaning</td>
+            <td><span class="badge confirmed">Confirmed</span></td>
+            <td><button class="btn-sm ghost" onclick="markComplete(this)">Mark Complete</button></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Tom Bradley</td>
+            <td style="color:var(--muted)">Dr. Priya Patel</td>
+            <td style="color:var(--muted)">Nov 28, 2025</td>
+            <td style="color:var(--muted)">11:00</td>
+            <td style="color:var(--muted)">Consultation</td>
+            <td><span class="badge completed">Completed</span></td>
+            <td><span style="font-size:12px;color:var(--muted2)">—</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">harsh</td>
+            <td style="color:var(--muted)">Dr. Marcus Lee</td>
+            <td style="color:var(--muted)">Nov 2, 2025</td>
+            <td style="color:var(--muted)">14:30</td>
+            <td style="color:var(--muted)">Teeth Cleaning</td>
+            <td><span class="badge completed">Completed</span></td>
+            <td><span style="font-size:12px;color:var(--muted2)">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ............pricing ............... -->
+<div class="view" id="v-pro">
+  <div class="page-content">
+
+    <!-- Hero banner -->
+    <div class="pro-header">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:5px 14px;background:var(--primary-dim);border:1px solid rgba(231,138,83,0.25);border-radius:20px;margin-bottom:16px">
+          <div style="width:7px;height:7px;background:var(--primary);border-radius:50%;animation:pulse2 1.5s infinite"></div>
+          <span style="font-size:12px; font-weight:600; color:var(--primary)">Upgrade to Pro</span>
+        </div>
+        <h1 style="font-size:36px; font-weight:800; letter-spacing:-0.8px; margin-bottom:10px">
+          Unlock Premium AI<br/>Dental Care
+        </h1>
+        <p style="color:var(--muted); max-width:420px; line-height:1.6">
+          Get unlimited AI consultations, voice assistant access, and priority support to elevate your dental health.
+        </p>
+      </div>
+      <div class="pro-crown">👑</div>
+    </div>
+
+    <div class="section-header">
+      <h2>Choose Your Plan</h2>
+      <p>All plans include secure access and bank-level encryption</p>
+    </div>
+
+    <div class="pricing-grid" style="max-width:820px">
+      <div class="price-card">
+        <div style="font-weight:700; font-size:16px">AI Basic</div>
+        <div class="price-tag">$9<span>/month</span></div>
+        <ul class="price-features">
+          <li>Voice AI – 10 calls/month</li>
+          <li>Appointment booking</li>
+          <li>Email confirmations</li>
+          <li>Priority email support</li>
+        </ul>
+        <button class="btn-primary" style="width:100%" onclick="showToast('AI Basic plan selected!','success')">Start Basic</button>
+      </div>
+      <div class="price-card pro">
+        <div class="pro-badge">Best Value</div>
+        <div style="font-weight:700; font-size:16px">AI Pro</div>
+        <div class="price-tag">$19<span>/month</span></div>
+        <ul class="price-features">
+          <li>Voice AI – Unlimited calls</li>
+          <li>Everything in Basic</li>
+          <li>Advanced dental analysis</li>
+          <li>Priority chat support 24/7</li>
+        </ul>
+        <button class="btn-primary" style="width:100%" onclick="showToast('AI Pro plan selected! 🎉','success')">Start Pro</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ..........booking canform......... -->
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h2>Appointment Confirmed!</h2>
+    <p>Your appointment has been booked. A confirmation email has been sent to your inbox.</p>
+    <div class="modal-details" id="modal-details"></div>
+    <button class="btn-primary" style="width:100%; padding:12px; font-size:15px; border-radius:10px" onclick="closeModal()">
+      Done →
+    </button>
+  </div>
+</div>
+
+
+<!-- ...............doctor.................. -->
+<div class="modal-overlay" id="add-doctor-modal">
+  <div class="modal" style="text-align:left; max-width:500px">
+    <h2 style="margin-bottom:20px; font-size:20px">Add New Doctor</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Dr. Jane Smith" id="d-name"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="j.smith@clinic.com" id="d-email"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" placeholder="(555) 000-0000" id="d-phone"/>
+      </div>
+      <div class="form-group">
+        <label>Speciality</label>
+        <input type="text" placeholder="General Dentistry" id="d-spec"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Gender</label>
+      <select id="d-gender">
+        <option value="MALE">Male</option>
+        <option value="FEMALE">Female</option>
+      </select>
+    </div>
+
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn-outline" onclick="closeAddDoctor()">Cancel</button>
+      <button class="btn-sm primary" style="padding:10px 20px" onclick="saveDoctor()">Add Doctor</button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="toast-container" id="toasts"></div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
