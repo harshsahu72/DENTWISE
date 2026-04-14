@@ -47,3 +47,7 @@ Displays dynamic voice assistant messages
 🛠 Admin Panel
 
 Dedicated admin section for management features
+
+**Harsh Kumar**
+ | Student
+ << Working on Frontend Designing
